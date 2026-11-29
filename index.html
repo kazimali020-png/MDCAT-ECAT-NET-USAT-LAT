@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UKS ACADEMY – University Admission & Higher Education Test Preparation Portal</title>
+  <meta name="description" content="UKS Academy - Pakistan's premier university admission test preparation portal for MDCAT, ECAT, NET, USAT, LAT, GAT, HAT, and GRE." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f3d7a;
+      --primary-dark: #092752;
+      --primary-light: #e8f1fc;
+      --accent: #1d6ce0;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --bg-body: #f8fafc;
+      --bg-card: #ffffff;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(15, 61, 122, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .urdu-text {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      direction: rtl;
+      line-height: 2.1;
+    }
+
+    /* Navigation */
+    header {
+      background: var(--primary);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    }
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.85rem 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: #fff;
+      cursor: pointer;
+    }
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      background: #fff;
+      color: var(--primary);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.5px;
+    }
+    .brand-title h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.5px; line-height: 1.1; }
+    .brand-title span { font-size: 0.72rem; opacity: 0.85; display: block; }
+
+    .nav-links {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .nav-btn {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .nav-btn:hover, .nav-btn.active {
+      background: #fff;
+      color: var(--primary);
+    }
+    .nav-btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Announcement Banner */
+    .announcement-bar {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 0.5rem 1rem;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem 1.2rem;
+      flex: 1;
+    }
+
+    .view-section { display: none; animation: fadeIn 0.25s ease; }
+    .view-section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color: #fff;
+      padding: 2.5rem 2rem;
+      border-radius: 16px;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+    }
+    .hero h2 { font-size: 2rem; font-weight: 800; margin-bottom: 0.6rem; line-height: 1.2; }
+    .hero p { max-width: 680px; opacity: 0.92; margin-bottom: 1.4rem; font-size: 1rem; }
+
+    .search-box {
+      display: flex;
+      max-width: 560px;
+      background: #fff;
+      border-radius: 10px;
+      padding: 0.35rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .search-box input {
+      flex: 1;
+      border: none;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.95rem;
+      outline: none;
+      border-radius: 8px;
+      color: var(--text-main);
+    }
+    .search-box button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.65rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Section Headings */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin: 2rem 0 1rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.5rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .section-header h3 { font-size: 1.35rem; color: var(--primary); font-weight: 800; }
+    .section-header span { font-size: 0.85rem; color: var(--text-muted); }
+
+    /* Grids & Cards */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.2rem;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .card-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      background: var(--primary-light);
+      color: var(--primary);
+      margin-bottom: 0.6rem;
+      width: fit-content;
+    }
+    .card h4 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--text-main); }
+    .card p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.9rem; }
+    .card-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: #f1f5f9;
+      padding: 0.5rem 0.7rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: transparent; border: 1.5px solid var(--primary); color: var(--primary); }
+    .btn-outline:hover { background: var(--primary-light); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 0.4rem 0.75rem; font-size: 0.8rem; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; background: #fff; border-radius: var(--radius); border: 1px solid var(--border); margin: 1rem 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--primary-light); color: var(--primary); font-weight: 700; }
+
+    /* Test Configuration Modal / Box */
+    .config-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      max-width: 720px;
+      margin: 1rem auto;
+      box-shadow: var(--shadow);
+    }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 0.35rem; }
+    .form-control {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+
+    /* Test Engine Interface */
+    .test-topbar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+    .timer-badge {
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-weight: 800;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .test-layout {
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 1.25rem;
+    }
+    @media (max-width: 860px) {
+      .test-layout { grid-template-columns: 1fr; }
+    }
+    .question-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .q-statement { font-size: 1.12rem; font-weight: 700; margin-bottom: 1.25rem; color: var(--text-main); }
+    .options-list { display: flex; flex-direction: column; gap: 0.7rem; }
+    .option-item {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      transition: all 0.15s;
+      background: #fff;
+    }
+    .option-item:hover { border-color: var(--accent); background: #f8fafc; }
+    .option-item.selected { border-color: var(--primary); background: var(--primary-light); font-weight: 600; }
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+    .option-item.selected .opt-letter { background: var(--primary); color: #fff; }
+
+    .q-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    /* Navigation Palette */
+    .palette-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      box-shadow: var(--shadow);
+      height: fit-content;
+    }
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.45rem;
+      margin: 0.9rem 0;
+    }
+    .pal-btn {
+      padding: 0.45rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .pal-btn.current { outline: 2px solid var(--accent); }
+    .pal-btn.answered { background: var(--success); color: #fff; border-color: var(--success); }
+    .pal-btn.marked { background: var(--warning); color: #fff; border-color: var(--warning); }
+
+    /* Dashboard Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .stat-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem;
+      box-shadow: var(--shadow);
+    }
+    .stat-card span { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
+    .stat-card h3 { font-size: 1.65rem; color: var(--primary); margin-top: 0.25rem; }
+
+    /* Result Review */
+    .review-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem;
+      margin-bottom: 1rem;
+    }
+    .review-card.correct { border-left-color: var(--success); }
+    .review-card.incorrect { border-left-color: var(--danger); }
+    .explanation-box {
+      margin-top: 0.7rem;
+      background: #f1f5f9;
+      padding: 0.75rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+
+    /* Notice Box */
+    .notice-box {
+      background: var(--warning-bg);
+      border: 1px solid #fcd34d;
+      color: #78350f;
+      padding: 0.9rem 1.1rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      margin: 1rem 0;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary-dark);
+      color: #cbd5e1;
+      padding: 2.5rem 1.2rem 1.5rem;
+      margin-top: 3rem;
+    }
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .footer-grid h4 { color: #fff; margin-bottom: 0.7rem; font-size: 1rem; }
+    .footer-grid p, .footer-grid li { font-size: 0.85rem; list-style: none; margin-bottom: 0.4rem; }
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 1rem auto 0;
+      text-align: center;
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header>
+    <div class="nav-container">
+      <div class="brand" onclick="navigateTo('home')">
+        <div class="brand-logo">UKS</div>
+        <div class="brand-title">
+          <h1>UKS ACADEMY</h1>
+          <span>Learn Today, Lead Tomorrow!</span>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <button class="nav-btn active" data-nav="home" onclick="navigateTo('home')">Home</button>
+        <button class="nav-btn" data-nav="categories" onclick="navigateTo('categories')">All Exams</button>
+        <button class="nav-btn" data-nav="lat-module" onclick="navigateTo('lat-module')">HEC LAT Special</button>
+        <button class="nav-btn" data-nav="daily" onclick="startDailyChallenge()">Daily Challenge</button>
+        <button class="nav-btn" data-nav="dashboard" onclick="navigateTo('dashboard')">Student Dashboard</button>
+        <button class="nav-btn" data-nav="membership" onclick="navigateTo('membership')">Plans</button>
+        <button class="nav-btn nav-btn-accent" data-nav="admin" onclick="navigateTo('admin')">Admin Panel</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="announcement-bar" id="announcementBar">
+    📢 Welcome to UKS ACADEMY! Syllabus-aligned preparation for MDCAT, ECAT, NUST NET, USAT, HEC LAT, GAT & HAT.
+  </div>
+
+  <main>
+    <!-- 1. HOME VIEW -->
+    <section id="view-home" class="view-section active">
+      <div class="hero">
+        <span class="hero-badge">PAKISTAN'S HIGHER EDUCATION & ADMISSION PREP PORTAL</span>
+        <h2>Your Gateway to University Success</h2>
+        <p>Prepare for Undergraduate, Medical, Law (HEC LAT), and Postgraduate (HAT, GAT, GRE) admission tests with syllabus-accurate MCQs, realistic timed mock exams, and smart weak-topic analytics.</p>
+        <div class="search-box">
+          <input type="text" id="examSearchInput" placeholder="Search exam (e.g., MDCAT, NUST NET, USAT, LAT, GAT)..." onkeyup="filterExamsHome()">
+          <button onclick="navigateTo('categories')">Explore Tests</button>
+        </div>
+      </div>
+
+      <div class="notice-box">
+        <strong>Academic Integrity & Syllabus Notice:</strong> All examination structures and syllabi on <strong>UKS Academy</strong> are aligned with official publications from HEC Pakistan, ETC, PMDC, UHS, NUST, FAST, GIKI, and PIEAS (Last Verified: November 2026). Admission criteria, test patterns, and passing scores are subject to official revision by respective authorities.
+      </div>
+
+      <!-- Popular Tests -->
+      <div class="section-header">
+        <h3>Popular Admission Preparation Tests</h3>
+        <span>Click any test to configure practice or full mock mode</span>
+      </div>
+      <div class="grid-cards" id="popularExamsGrid"></div>
+
+      <!-- Daily MCQ Quick Preview & Student Success Preview -->
+      <div class="section-header">
+        <h3>Quick Student Actions & Smart Tools</h3>
+        <span>Personalized tracking powered by UKS Smart Learning</span>
+      </div>
+      <div class="grid-cards">
+        <div class="card">
+          <div>
+            <span class="card-tag">Daily Practice</span>
+            <h4>Daily Admission Challenge</h4>
+            <p>Attempt a curated 10-question cross-disciplinary daily test covering English, Quantitative Reasoning, and General Knowledge.</p>
+          </div>
+          <button class="btn btn-primary" onclick="startDailyChallenge()">Start Daily Challenge</button>
+        </div>
+        <div class="card">
+          <div>
+            <span class="card-tag">Law Admission</span>
+            <h4>HEC LAT 100-Mark Simulator</h4>
+            <p>Complete 75 MCQs + 15-mark Essay + 10-mark Personal Statement writing studio with official section weightage.</p>
+          </div>
+          <button class="btn btn-primary" onclick="navigateTo('lat-module')">Open LAT Studio</button>
+        </div>
+        <div class="card">
+          <div>
+            <span class="card-tag">Adaptive Revision</span>
+            <h4>Wrong Answers Notebook</h4>
+            <p>Automatically collects every question you answer incorrectly so you can review explanations and re-attempt them.</p>
+          </div>
+          <button class="btn btn-outline" onclick="navigateTo('dashboard')">Open Student Dashboard</button>
+        </div>
+      </div>
+
+      <!-- About & Contact -->
+      <div class="section-header">
+        <h3>About UKS Academy & Academic Support</h3>
+        <span>UKS ACADEMY – Learn Today, Lead Tomorrow!</span>
+      </div>
+      <div class="grid-cards">
+        <div class="card">
+          <h4>About UKS Academy</h4>
+          <p>UKS Academy is an independent educational testing and learning platform dedicated to helping Pakistani students master entry tests through conceptual clarity, transparent assessment rubrics, and self-paced digital mock testing.</p>
+        </div>
+        <div class="card">
+          <h4>Contact & Student Support</h4>
+          <p>Need assistance with syllabus updates, institutional partnerships, or question bank feedback?<br>
+          <strong>Portal:</strong> www.uksacademy.com<br>
+          <strong>Email:</strong> kazimali020@gmail.com</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ALL CATEGORIES VIEW -->
+    <section id="view-categories" class="view-section">
+      <div class="section-header">
+        <h3>All University & Higher Education Examinations</h3>
+        <span>Organized by Official Academic Level & Purpose</span>
+      </div>
+
+      <div class="form-group" style="max-width:420px;">
+        <input type="text" id="catSearchInput" class="form-control" placeholder="Filter by exam name, university, or level..." onkeyup="renderCategories()">
+      </div>
+
+      <div id="categoriesContainer"></div>
+    </section>
+
+    <!-- 3. HEC LAT SPECIAL PREPARATION MODULE -->
+    <section id="view-lat-module" class="view-section">
+      <div class="section-header">
+        <h3>HEC LAT – Law Admission Test Special Module</h3>
+        <span>For Admission to 5-Year LLB Programs (HEC / ETC Pattern)</span>
+      </div>
+
+      <div class="notice-box">
+        <strong>Important Distinction:</strong> <strong>HEC LAT</strong> is strictly an entry test required for admission into 5-year undergraduate LLB programs. <strong>LAW-GAT</strong> (Law Graduate Assessment Test) is a separate post-LLB professional examination required for Bar Council enrollment after completing an LLB degree.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>LAT Section</th>
+              <th>Marks</th>
+              <th>Component Type</th>
+              <th>Quick Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>English MCQs</td><td>20</td><td>Objective (Vocabulary, Grammar, Comprehension)</td><td><button class="btn btn-sm btn-outline" onclick="openTestSetup('LAT', 'English')">Practice Section</button></td></tr>
+            <tr><td>General Knowledge</td><td>20</td><td>Objective (World & National Affairs)</td><td><button class="btn btn-sm btn-outline" onclick="openTestSetup('LAT', 'General Knowledge')">Practice Section</button></td></tr>
+            <tr><td>Islamic Studies</td><td>10</td><td>Objective (Quran, Seerah, Islamic History)</td><td><button class="btn btn-sm btn-outline" onclick="openTestSetup('LAT', 'Islamic Studies')">Practice Section</button></td></tr>
+            <tr><td>Pakistan Studies</td><td>10</td><td>Objective (History, Geography, Constitution)</td><td><button class="btn btn-sm btn-outline" onclick="openTestSetup('LAT', 'Pakistan Studies')">Practice Section</button></td></tr>
+            <tr><td>Urdu</td><td>10</td><td>Objective (Vocabulary, Grammar, Idioms)</td><td><button class="btn btn-sm btn-outline" onclick="openTestSetup('LAT', 'Urdu')">Practice Section</button></td></tr>
+            <tr><td>Basic Mathematics</td><td>5</td><td>Objective (Arithmetic, Ratios, Percentages)</td><td><button class="btn btn-sm btn-outline" onclick="openTestSetup('LAT', 'Basic Mathematics')">Practice Section</button></td></tr>
+            <tr><td>Essay Writing (English or Urdu)</td><td>15</td><td>Subjective (200 Words Max)</td><td><a href="#latWritingStudio" class="btn btn-sm btn-primary">Write Essay</a></td></tr>
+            <tr><td>Personal Statement (English or Urdu)</td><td>10</td><td>Subjective (200 Words Max)</td><td><a href="#latWritingStudio" class="btn btn-sm btn-primary">Write Statement</a></td></tr>
+            <tr><th>Total Marks (Passing Benchmark: 50/100)</th><th>100</th><th>75 MCQs + 25 Subjective Marks</th><th><button class="btn btn-sm btn-success" onclick="openTestSetup('LAT')">Start 75-MCQ Mock</button></th></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- LAT Writing Studio -->
+      <div id="latWritingStudio" class="config-box" style="max-width:100%;">
+        <h3 style="color:var(--primary); margin-bottom:0.4rem;">LAT Essay & Personal Statement Practice Studio</h3>
+        <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:1rem;">
+          <em>Disclaimer: Automated rubric feedback provided here is strictly for student self-evaluation and practice; it does not represent an official HEC score.</em>
+        </p>
+
+        <div class="grid-cards" style="margin-bottom:1.2rem;">
+          <div class="card">
+            <span class="card-tag">Sample LAT Essay Topics</span>
+            <p>1. Role of Rule of Law in National Development<br>
+               2. Social Media: Opportunities and Challenges for Youth<br>
+               3. Climate Change and Pakistan's Water Security<br>
+               4. Importance of Access to Justice in a Democratic Society</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">Sample Personal Statement Prompt & Guide</span>
+            <p><strong>Prompt:</strong> <em>"Why do you want to study Law and how will a legal education contribute to your career goals?"</em><br>
+            <strong>Structure:</strong> 1) Motivation & Core Values, 2) Academic Readiness & Communication Skills, 3) Future Vision for Justice & Society (180–200 words).</p>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Select Writing Task:</label>
+          <select id="latTaskType" class="form-control">
+            <option value="essay">LAT Essay Writing (15 Marks – Target: 180–220 words)</option>
+            <option value="ps">LAT Personal Statement (10 Marks – Target: 150–200 words)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Your Response (English or Urdu):</label>
+          <textarea id="latWritingInput" rows="7" class="form-control" placeholder="Write your Essay or Personal Statement here..."></textarea>
+          <div style="display:flex; justify-content:space-between; font-size:0.82rem; color:var(--text-muted); margin-top:0.35rem;">
+            <span id="latWordCount">Word Count: 0 words</span>
+            <span>Recommended Length: ~200 words</span>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="evaluateLatWriting()">Evaluate Practice Draft (Rubric Check)</button>
+        <div id="latFeedbackOutput" style="margin-top:1rem;"></div>
+      </div>
+    </section>
+
+    <!-- 4. TEST SETUP VIEW -->
+    <section id="view-setup" class="view-section">
+      <div class="config-box">
+        <span class="card-tag" id="setupBadge">TEST CONFIGURATION</span>
+        <h3 id="setupExamTitle" style="color:var(--primary); margin-bottom:0.3rem;">Configure Examination</h3>
+        <p id="setupExamDesc" style="font-size:0.88rem; color:var(--text-muted); margin-bottom:1.2rem;"></p>
+
+        <div class="form-group">
+          <label>Test Mode</label>
+          <select id="setupMode" class="form-control">
+            <option value="Topic-wise Practice">Topic-wise Practice</option>
+            <option value="Subject-wise Practice">Subject-wise Practice</option>
+            <option value="Full-Length Mock Examination">Full-Length Mock Examination</option>
+            <option value="Daily Challenge">Daily Challenge</option>
+            <option value="Previous Paper Style Practice">Previous Paper Style Practice</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Subject / Section Filter</label>
+          <select id="setupSubject" class="form-control"></select>
+        </div>
+
+        <div class="form-group">
+          <label>Number of Questions</label>
+          <select id="setupCount" class="form-control">
+            <option value="10">10 Questions (Quick Drill)</option>
+            <option value="25" selected>25 Questions</option>
+            <option value="50">50 Questions</option>
+            <option value="100">100 Questions</option>
+            <option value="200">200 Questions</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Negative Marking Rule (Auto-set per Official Pattern)</label>
+          <input type="text" id="setupNegInfo" class="form-control" readonly style="background:#f1f5f9; font-weight:600;">
+        </div>
+
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1.2rem;">
+          <button class="btn btn-primary" onclick="launchTestEngine()">Start Examination Now</button>
+          <button class="btn btn-outline" onclick="navigateTo('categories')">Cancel</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. INTERACTIVE TEST ENGINE VIEW -->
+    <section id="view-test-engine" class="view-section">
+      <div class="test-topbar">
+        <div>
+          <strong id="engineExamTitle" style="color:var(--primary); font-size:1.1rem;">UKS ACADEMY MOCK TEST</strong>
+          <div id="engineSubMeta" style="font-size:0.82rem; color:var(--text-muted);">Mode: Practice | Negative Marking: None</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:0.8rem;">
+          <div class="timer-badge" id="engineTimer">00:00</div>
+          <button class="btn btn-danger btn-sm" onclick="submitTest(false)">Submit Exam</button>
+        </div>
+      </div>
+
+      <div class="test-layout">
+        <div class="question-box">
+          <div class="q-meta">
+            <span id="qCounterText">Question 1 of 10</span>
+            <span id="qTopicTag">Subject • Topic • Difficulty</span>
+            <span id="qIdTag">ID: UKS-001</span>
+          </div>
+          <div class="q-statement" id="qStatementText">Loading question...</div>
+          <div class="options-list" id="qOptionsList"></div>
+
+          <div class="q-controls">
+            <div style="display:flex; gap:0.5rem;">
+              <button class="btn btn-outline btn-sm" onclick="prevQuestion()">← Previous</button>
+              <button class="btn btn-outline btn-sm" onclick="toggleMarkReview()" id="markReviewBtn">★ Mark for Review</button>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="nextQuestion()">Next →</button>
+          </div>
+        </div>
+
+        <div class="palette-box">
+          <h4 style="font-size:0.95rem; color:var(--primary);">Question Navigator</h4>
+          <p style="font-size:0.78rem; color:var(--text-muted);" id="unansweredCounter">Unanswered: 0</p>
+          <div class="palette-grid" id="questionPalette"></div>
+          <div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.5rem;">
+            🟢 Answered &nbsp; 🟠 Marked &nbsp; ⚪ Unanswered
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. RESULT & ANALYSIS VIEW -->
+    <section id="view-results" class="view-section">
+      <div class="section-header">
+        <h3>UKS Academy – Official Practice Result & Analysis</h3>
+        <span id="resultExamName">Examination Report</span>
+      </div>
+
+      <div class="stats-grid" id="resultSummaryStats"></div>
+
+      <div style="display:flex; gap:0.75rem; margin-bottom:1.5rem; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="retakeLastTest()">Retake Examination</button>
+        <button class="btn btn-outline" onclick="navigateTo('dashboard')">Go to Student Dashboard</button>
+        <button class="btn btn-outline" onclick="navigateTo('categories')">Choose Another Exam</button>
+      </div>
+
+      <div class="section-header">
+        <h3>Detailed Question-by-Question Review & Explanations</h3>
+        <span>Incorrect answers are automatically saved to your Wrong Answers Notebook</span>
+      </div>
+      <div id="resultReviewList"></div>
+    </section>
+
+    <!-- 7. STUDENT DASHBOARD VIEW -->
+    <section id="view-dashboard" class="view-section">
+      <div class="section-header">
+        <h3>Student Learning Dashboard</h3>
+        <span id="studentProfileHeader">Welcome, Student</span>
+      </div>
+
+      <!-- Student Profile Bar -->
+      <div class="card" style="margin-bottom:1.5rem; flex-direction:row; flex-wrap:wrap; align-items:center; gap:1rem;">
+        <div style="flex:1; min-width:240px;">
+          <h4 id="dashStudentName">Guest Student</h4>
+          <p style="margin:0;">Target Exam: <strong id="dashTargetExam">MDCAT / USAT</strong> | Account: <span id="dashAccountTier">Free Academic Access</span></p>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <input type="text" id="studentNameInput" class="form-control" style="width:190px;" placeholder="Enter your name">
+          <select id="studentTargetSelect" class="form-control" style="width:160px;">
+            <option value="MDCAT">MDCAT</option>
+            <option value="ECAT">ECAT</option>
+            <option value="NUST NET">NUST NET</option>
+            <option value="USAT">USAT</option>
+            <option value="LAT">HEC LAT</option>
+            <option value="GAT">GAT General</option>
+            <option value="HAT">HAT</option>
+          </select>
+          <button class="btn btn-primary btn-sm" onclick="saveStudentProfile()">Save Profile</button>
+        </div>
+      </div>
+
+      <div class="stats-grid" id="dashboardStatsGrid"></div>
+
+      <!-- Smart Learning Recommendations -->
+      <div class="card" style="margin-bottom:1.5rem; border-left:5px solid var(--accent);">
+        <h4>UKS Smart Learning System – Adaptive Insights</h4>
+        <p id="weakSubjectsText" style="margin-bottom:0.7rem;">Complete at least one test to identify weak topics and generate adaptive practice recommendations.</p>
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" onclick="practiceWrongNotebook()">Practice Wrong Answers Notebook (<span id="wrongCountBadge">0</span>)</button>
+          <button class="btn btn-outline btn-sm" onclick="clearWrongNotebook()">Clear Notebook</button>
+        </div>
+      </div>
+
+      <!-- Wrong Answers Notebook List -->
+      <div class="section-header">
+        <h3>Wrong Answers Notebook</h3>
+        <span>Revisit and master questions you previously missed</span>
+      </div>
+      <div id="wrongNotebookContainer"></div>
+
+      <!-- Test History -->
+      <div class="section-header">
+        <h3>Recent Examination History</h3>
+        <span>Saved locally on your device</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Examination</th>
+              <th>Mode</th>
+              <th>Score</th>
+              <th>Accuracy</th>
+            </tr>
+          </thead>
+          <tbody id="testHistoryBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 8. MEMBERSHIP & PLANS VIEW -->
+    <section id="view-membership" class="view-section">
+      <div class="section-header">
+        <h3>UKS Academy Membership & Institutional Access</h3>
+        <span>Transparent Academic Plans</span>
+      </div>
+      <div class="notice-box">
+        <strong>Payment Gateway Status:</strong> Online payment processing is currently in administrative sandbox mode. No real charges are processed through this interface until official merchant credentials are configured by the UKS Academy Administrator.
+      </div>
+      <div class="grid-cards">
+        <div class="card">
+          <div>
+            <span class="card-tag">Free Tier</span>
+            <h4>UKS Free Academic Access</h4>
+            <p><strong>PKR 0 / Forever</strong></p>
+            <p>• Access to all exam syllabi & guides<br>
+               • Daily MCQ Challenges<br>
+               • Topic-wise practice drills<br>
+               • Basic score & accuracy tracking</p>
+          </div>
+          <button class="btn btn-outline" onclick="navigateTo('categories')">Continue Free</button>
+        </div>
+        <div class="card" style="border:2px solid var(--primary);">
+          <div>
+            <span class="card-tag">Premium Plan</span>
+            <h4>UKS All-Access Pro (6 Months)</h4>
+            <p><strong>PKR 2,000 / 6 Months</strong></p>
+            <p>• Full-length 100 & 200 MCQ mock exams<br>
+               • Unlimited Wrong Answers Notebook<br>
+               • HEC LAT Essay & Personal Statement Studio<br>
+               • Detailed topic-wise analytics</p>
+          </div>
+          <button class="btn btn-primary" onclick="alert('Premium activation requires Administrator approval. Contact kazimali020@gmail.com for enrollment.')">Request Activation</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. ADMIN PANEL VIEW -->
+    <section id="view-admin" class="view-section">
+      <div id="adminLoginBox" class="config-box" style="max-width:420px;">
+        <span class="card-tag">RESTRICTED ACCESS</span>
+        <h3 style="color:var(--primary); margin-bottom:0.5rem;">UKS Academy Admin Login</h3>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">Authorized administrators only. Default demo passcode: <code>admin123</code></p>
+        <div class="form-group">
+          <label>Administrator Passcode</label>
+          <input type="password" id="adminPassInput" class="form-control" placeholder="Enter passcode">
+        </div>
+        <button class="btn btn-primary" onclick="verifyAdmin()">Unlock Admin Panel</button>
+      </div>
+
+      <div id="adminDashboardContent" style="display:none;">
+        <div class="section-header">
+          <h3>UKS Academy Administrator Control Panel</h3>
+          <button class="btn btn-danger btn-sm" onclick="logoutAdmin()">Lock Admin Panel</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card"><span>Total Active MCQs</span><h3 id="adminTotalMcqs">0</h3></div>
+          <div class="stat-card"><span>Exam Categories</span><h3>18</h3></div>
+          <div class="stat-card"><span>Completed Attempts</span><h3 id="adminTotalAttempts">0</h3></div>
+        </div>
+
+        <div class="grid-cards">
+          <!-- Add Single MCQ -->
+          <div class="card">
+            <h4>Add New Syllabus MCQ</h4>
+            <div class="form-group">
+              <label>Examination</label>
+              <select id="admExam" class="form-control">
+                <option value="USAT">USAT</option>
+                <option value="NUST NET">NUST NET</option>
+                <option value="FAST">FAST</option>
+                <option value="ECAT">ECAT</option>
+                <option value="GIKI">GIKI</option>
+                <option value="PIEAS">PIEAS</option>
+                <option value="LUMS">LUMS</option>
+                <option value="IBA">IBA</option>
+                <option value="COMSATS">COMSATS</option>
+                <option value="UGAT">University General Admission Test</option>
+                <option value="MDCAT">MDCAT</option>
+                <option value="NUMS">NUMS</option>
+                <option value="LAT">HEC LAT</option>
+                <option value="LAW-GAT">LAW-GAT</option>
+                <option value="HAT">HAT</option>
+                <option value="GAT">GAT</option>
+                <option value="GRE">GRE</option>
+                <option value="MPHIL-PHD">MS/MPhil & PhD Test</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Subject & Topic</label>
+              <input type="text" id="admSubject" class="form-control" placeholder="e.g., English - Synonyms">
+            </div>
+            <div class="form-group">
+              <label>Question Statement</label>
+              <textarea id="admQuestion" rows="2" class="form-control" placeholder="Enter question text..."></textarea>
+            </div>
+            <div class="form-group"><input type="text" id="admOptA" class="form-control" placeholder="Option A"></div>
+            <div class="form-group"><input type="text" id="admOptB" class="form-control" placeholder="Option B"></div>
+            <div class="form-group"><input type="text" id="admOptC" class="form-control" placeholder="Option C"></div>
+            <div class="form-group"><input type="text" id="admOptD" class="form-control" placeholder="Option D"></div>
+            <div class="form-group">
+              <label>Correct Option & Difficulty</label>
+              <div style="display:flex; gap:0.5rem;">
+                <select id="admCorrect" class="form-control">
+                  <option value="0">Option A</option>
+                  <option value="1">Option B</option>
+                  <option value="2">Option C</option>
+                  <option value="3">Option D</option>
+                </select>
+                <select id="admDiff" class="form-control">
+                  <option value="Easy">Easy</option>
+                  <option value="Medium" selected>Medium</option>
+                  <option value="Hard">Hard</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Detailed Explanation</label>
+              <input type="text" id="admExp" class="form-control" placeholder="Explain why the answer is correct...">
+            </div>
+            <button class="btn btn-primary" onclick="adminAddMcq()">Save MCQ to Question Bank</button>
+          </div>
+
+          <!-- Bulk Import & Announcements -->
+          <div class="card">
+            <div>
+              <h4>Bulk Import MCQs (JSON Format)</h4>
+              <p>Paste an array of MCQ objects to expand the question bank instantly.</p>
+              <textarea id="admJsonInput" rows="6" class="form-control" placeholder='[{"exam":"MDCAT","subject":"Biology","topic":"Cell","q":"Powerhouse of cell?","options":["Ribosome","Mitochondria","Nucleus","Golgi"],"ans":1,"exp":"Mitochondria produces ATP.","diff":"Easy"}]'></textarea>
+              <button class="btn btn-success btn-sm" style="margin-top:0.6rem;" onclick="adminBulkImport()">Import JSON MCQs</button>
+
+              <hr style="margin:1.2rem 0; border:none; border-top:1px solid var(--border);">
+
+              <h4>Publish Portal Announcement</h4>
+              <input type="text" id="admAnnouncementInput" class="form-control" placeholder="Enter banner announcement...">
+              <button class="btn btn-primary btn-sm" style="margin-top:0.6rem;" onclick="adminUpdateAnnouncement()">Update Banner</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>UKS ACADEMY</h4>
+        <p><strong>Learn Today, Lead Tomorrow!</strong></p>
+        <p>Pakistan's comprehensive digital platform for Undergraduate, Medical, Law (HEC LAT), and Postgraduate university admission preparation.</p>
+      </div>
+      <div>
+        <h4>Examination Streams</h4>
+        <ul>
+          <li>• Undergraduate: USAT, NUST NET, FAST, ECAT, GIKI, PIEAS, LUMS, IBA</li>
+          <li>• Medical: MDCAT, NUMS Entry Test</li>
+          <li>• Law: HEC LAT (LLB Admission) & LAW-GAT (Post-LLB)</li>
+          <li>• Postgraduate: HAT, GAT General/Subject, GRE, MS/MPhil & PhD</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Academic Standards & Contact</h4>
+        <p>Syllabi verified against official HEC, PMDC, ETC & university portals (Nov 2026). Practice scores are for self-assessment only.</p>
+        <p>Support: kazimali020@gmail.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 UKS ACADEMY – All Rights Reserved. | UKS ACADEMY – Learn Today, Lead Tomorrow!
+    </div>
+  </footer>
+
+  <script>
+    const EXAMS_METADATA = [
+      { id: 'USAT', level: 'Undergraduate Admission Tests', name: 'USAT – Undergraduate Studies Admission Test', authority: 'HEC / ETC Pakistan', negMarking: 0, negLabel: 'No Negative Marking (0)', targetBank: '1,000+ MCQs', desc: 'Mandatory aptitude test for undergraduate admissions across HEC-recognized universities. Covers Verbal, Quantitative, and Subject stream.', verified: 'Nov 2026' },
+      { id: 'NUST NET', level: 'Undergraduate Admission Tests', name: 'NUST NET (NUST Entry Test)', authority: 'NUST Islamabad', negMarking: 0, negLabel: 'No Negative Marking (0)', targetBank: '1,500+ MCQs', desc: 'Computer-based admission test for NUST Engineering, Computing, Business, and Applied Sciences programs.', verified: 'Nov 2026' },
+      { id: 'FAST', level: 'Undergraduate Admission Tests', name: 'FAST-NUCES Admission Test', authority: 'FAST-NUCES', negMarking: 0.25, negLabel: '-0.25 per wrong answer (1/4th mark)', targetBank: '1,000+ MCQs', desc: 'Admission test for BS CS, SE, AI, Data Science, and Engineering at FAST campuses. Includes negative marking.', verified: 'Nov 2026' },
+      { id: 'ECAT', level: 'Undergraduate Admission Tests', name: 'ECAT – Engineering College Admission Test', authority: 'UET Lahore', negMarking: 1, negLabel: '-1 mark per wrong answer (+4 for correct)', targetBank: '1,500+ MCQs', desc: 'Centralized entry test for engineering institutions in Punjab covering Mathematics, Physics, Chemistry/CS, and English.', verified: 'Nov 2026' },
+      { id: 'GIKI', level: 'Undergraduate Admission Tests', name: 'GIKI Admission Test', authority: 'GIK Institute', negMarking: 0, negLabel: 'No Negative Marking (0)', targetBank: '500+ MCQs', desc: 'Entry test for Ghulam Ishaq Khan Institute of Engineering Sciences and Technology focusing on Math, Physics, and English.', verified: 'Nov 2026' },
+      { id: 'PIEAS', level: 'Undergraduate Admission Tests', name: 'PIEAS Entry Test', authority: 'PIEAS Islamabad', negMarking: 0.25, negLabel: '-0.25 per wrong answer', targetBank: '500+ MCQs', desc: 'Admission test for BS Engineering and Computing programs at Pakistan Institute of Engineering and Applied Sciences.', verified: 'Nov 2026' },
+      { id: 'LUMS', level: 'Undergraduate Admission Tests', name: 'LUMS Admission Test (LCAT)', authority: 'LUMS Lahore', negMarking: 0, negLabel: 'No Negative Marking (0)', targetBank: '500+ MCQs', desc: 'LUMS Common Admission Test assessing quantitative and verbal reasoning for undergraduate applicants.', verified: 'Nov 2026' },
+      { id: 'IBA', level: 'Undergraduate Admission Tests', name: 'IBA Karachi Admission Test', authority: 'IBA Karachi', negMarking: 0, negLabel: 'Sectional Cut-offs (Check specific cycle)', targetBank: '500+ MCQs', desc: 'Aptitude test for BBA, BS Accounting & Finance, CS, and Economics programs at IBA Karachi.', verified: 'Nov 2026' },
+      { id: 'COMSATS', level: 'Undergraduate Admission Tests', name: 'COMSATS Admission Test (NTS NAT Pattern)', authority: 'COMSATS / NTS', negMarking: 0, negLabel: 'No Negative Marking (0)', targetBank: '500+ MCQs', desc: 'Admission test following NAT-IE / NAT-ICS / NAT-IM patterns for COMSATS University campuses.', verified: 'Nov 2026' },
+      { id: 'UGAT', level: 'Undergraduate Admission Tests', name: 'University General Admission Test', authority: 'Public & Private Universities', negMarking: 0, negLabel: 'No Negative Marking (0)', targetBank: '500+ MCQs', desc: 'General university entry assessment covering English Comprehension, Analytical Reasoning, and Basic Quantitative skills.', verified: 'Nov 2026' },
+      { id: 'MDCAT', level: 'Medical Admission Tests', name: 'MDCAT – Medical & Dental College Admission Test', authority: 'PMDC / UHS / Provincial Admitting Universities', negMarking: 0, negLabel: 'No Negative Marking (0)', targetBank: '2,000+ MCQs', desc: 'Mandatory national admission test for MBBS and BDS programs across Pakistan covering Biology, Chemistry, Physics, English, and Logical Reasoning.', verified: 'Nov 2026' },
+      { id: 'NUMS', level: 'Medical Admission Tests', name: 'NUMS Entry Test', authority: 'National University of Medical Sciences', negMarking: 0, negLabel: 'No Negative Marking (0)', targetBank: '500+ MCQs', desc: 'Entry test for Army Medical College (AMC) and NUMS constituent/affiliated medical and dental colleges.', verified: 'Nov 2026' },
+      { id: 'LAT', level: 'Law Admission Tests', name: 'HEC LAT – Law Admission Test (For 5-Year LLB)', authority: 'HEC / ETC Pakistan', negMarking: 0, negLabel: 'No Negative Marking (0) | Passing: 50/100', targetBank: '1,000+ MCQs', desc: 'Mandatory entry test for admission to 5-year LLB degree programs. Comprises 75 MCQs + 15-mark Essay + 10-mark Personal Statement.', verified: 'Nov 2026' },
+      { id: 'LAW-GAT', level: 'Law Admission Tests', name: 'LAW-GAT – Law Graduate Assessment Test (Post-LLB)', authority: 'HEC / Pakistan Bar Council', negMarking: 0, negLabel: 'Post-LLB Licensing Exam | Passing: 50/100', targetBank: '500+ MCQs', desc: 'IMPORTANT: Post-LLB professional examination required for Bar Council enrollment as an Advocate—NOT an undergraduate LLB admission test.', verified: 'Nov 2026' },
+      { id: 'HAT', level: 'Postgraduate Admission Tests', name: 'HAT – Higher Education Aptitude Test (General & Subject)', authority: 'HEC / ETC Pakistan', negMarking: 0, negLabel: 'No Negative Marking (0)', targetBank: '1,000+ MCQs', desc: 'Required for MS/MPhil admissions and HEC scholarship schemes (purpose depends on program/scholarship notice). Covers Verbal, Quantitative, and Analytical Reasoning.', verified: 'Nov 2026' },
+      { id: 'GAT', level: 'Postgraduate Admission Tests', name: 'GAT – Graduate Assessment Test (General & Subject)', authority: 'NTS Pakistan', negMarking: 0, negLabel: 'No Negative Marking (0) | Passing: 50% (General) / 60% (Subject)', targetBank: '1,000+ MCQs', desc: 'GAT General is for MS/MPhil admission eligibility; GAT Subject is required for PhD admission eligibility in HEC-recognized universities.', verified: 'Nov 2026' },
+      { id: 'GRE', level: 'Postgraduate Admission Tests', name: 'GRE – Graduate Record Examination (General & Subject)', authority: 'ETS / International & Local PhD Admissions', negMarking: 0, negLabel: 'No Negative Marking (0)', targetBank: '1,000+ MCQs', desc: 'Standardized graduate admission test accepted internationally and by Pakistani universities for MS and PhD admissions.', verified: 'Nov 2026' },
+      { id: 'MPHIL-PHD', level: 'Postgraduate Admission Tests', name: 'University MS/MPhil & PhD Departmental Admission Tests', authority: 'HEC-Recognized Universities', negMarking: 0, negLabel: 'University-Specific Policy', targetBank: '500+ MCQs', desc: 'Departmental subject + research methodology preparation for university-conducted MPhil and PhD entry examinations.', verified: 'Nov 2026' }
+    ];
+
+    const SEED_MCQS = [
+      { id: 'UKS-MED-001', exam: 'MDCAT', subject: 'Biology', topic: 'Cell Structure & Function', diff: 'Easy', q: 'Which organelle is responsible for the synthesis of ATP via oxidative phosphorylation in eukaryotic cells?', options: ['Smooth Endoplasmic Reticulum', 'Mitochondria', 'Lysosome', 'Peroxisome'], ans: 1, exp: 'Mitochondria generate most of the cell’s ATP through aerobic respiration and oxidative phosphorylation on the inner mitochondrial membrane.' },
+      { id: 'UKS-MED-002', exam: 'MDCAT', subject: 'Chemistry', topic: 'Chemical Bonding', diff: 'Medium', q: 'What is the hybridization state of the central carbon atom in ethyne (C2H2)?', options: ['sp3', 'sp2', 'sp', 'dsp2'], ans: 2, exp: 'In ethyne, each carbon forms one triple bond and one single bond (two sigma bonds), resulting in linear geometry and sp hybridization.' },
+      { id: 'UKS-MED-003', exam: 'MDCAT', subject: 'Physics', topic: 'Electromagnetism', diff: 'Medium', q: 'The SI unit of magnetic flux density (magnetic field B) is:', options: ['Weber', 'Tesla', 'Henry', 'Farad'], ans: 1, exp: 'Magnetic flux density is measured in Tesla (T), which equals 1 Weber per square meter (Wb/m²).' },
+      { id: 'UKS-MED-004', exam: 'NUMS', subject: 'Biology', topic: 'Human Physiology', diff: 'Easy', q: 'Which valve prevents the backflow of blood from the left ventricle into the left atrium?', options: ['Tricuspid valve', 'Bicuspid (Mitral) valve', 'Pulmonary semilunar valve', 'Aortic semilunar valve'], ans: 1, exp: 'The bicuspid (mitral) valve guards the opening between the left atrium and left ventricle.' },
+      { id: 'UKS-MED-005', exam: 'MDCAT', subject: 'English', topic: 'Grammar & Usage', diff: 'Medium', q: 'Choose the grammatically correct sentence:', options: ['Neither the students nor the teacher were present.', 'Neither the students nor the teacher was present.', 'Neither the students or the teacher was present.', 'Neither the students nor the teacher are present.'], ans: 1, exp: 'With "neither...nor", the verb agrees with the nearer subject ("the teacher", singular), so "was" is correct.' },
+      { id: 'UKS-ENG-001', exam: 'ECAT', subject: 'Mathematics', topic: 'Calculus - Differentiation', diff: 'Medium', q: 'What is the derivative of f(x) = ln(sin x) with respect to x?', options: ['tan x', 'cot x', 'sec x', 'csc x'], ans: 1, exp: 'By the chain rule, d/dx [ln(sin x)] = (1 / sin x) * cos x = cot x.' },
+      { id: 'UKS-ENG-002', exam: 'NUST NET', subject: 'Physics', topic: 'Mechanics', diff: 'Medium', q: 'If the momentum of a body is doubled while its mass remains constant, its kinetic energy becomes:', options: ['Two times', 'Four times', 'Half', 'Unchanged'], ans: 1, exp: 'Since KE = p² / (2m), doubling momentum (2p) increases kinetic energy by a factor of (2)² = 4.' },
+      { id: 'UKS-ENG-003', exam: 'FAST', subject: 'Mathematics', topic: 'Algebra & Matrices', diff: 'Easy', q: 'If A is a 3×3 matrix with determinant |A| = 5, what is the value of |2A|?', options: ['10', '20', '40', '25'], ans: 2, exp: 'For an n×n matrix, |kA| = k^n |A|. Here n = 3 and k = 2, so |2A| = 2³ × 5 = 8 × 5 = 40.' },
+      { id: 'UKS-ENG-004', exam: 'GIKI', subject: 'Physics', topic: 'Modern Physics', diff: 'Hard', q: 'In the photoelectric effect, increasing the intensity of monochromatic light above the threshold frequency increases:', options: ['Maximum kinetic energy of photoelectrons', 'Stopping potential', 'Number of emitted photoelectrons per second', 'Work function of the metal'], ans: 2, exp: 'Light intensity determines photon flux, increasing the number of emitted photoelectrons, whereas maximum kinetic energy depends on frequency.' },
+      { id: 'UKS-ENG-005', exam: 'PIEAS', subject: 'Mathematics', topic: 'Vectors', diff: 'Medium', q: 'Two non-zero vectors A and B are perpendicular if and only if:', options: ['A × B = 0', 'A · B = 0', 'A + B = 0', '|A| = |B|'], ans: 1, exp: 'The dot product A · B = |A||B|cos(90°) = 0 when two non-zero vectors are orthogonal.' },
+      { id: 'UKS-UG-001', exam: 'USAT', subject: 'Quantitative Reasoning', topic: 'Percentages & Ratios', diff: 'Easy', q: 'A student scores 420 marks out of 550. What is the approximate percentage score?', options: ['72.4%', '76.36%', '78.5%', '80.2%'], ans: 1, exp: '(420 / 550) × 100 = 4200 / 55 = 76.36%.' },
+      { id: 'UKS-UG-002', exam: 'LUMS', subject: 'Verbal Reasoning', topic: 'Critical Reading', diff: 'Medium', q: 'Select the word most nearly opposite in meaning to "EPHEMERAL":', options: ['Transient', 'Perpetual', 'Fleeting', 'Fragile'], ans: 1, exp: 'Ephemeral means lasting for a very short time; perpetual means never ending or changing.' },
+      { id: 'UKS-UG-003', exam: 'IBA', subject: 'Quantitative Reasoning', topic: 'Word Problems', diff: 'Medium', q: 'If 6 workers can complete a task in 15 days, how many days will 10 workers take working at the same rate?', options: ['8 days', '9 days', '10 days', '12 days'], ans: 1, exp: 'Total work = 6 × 15 = 90 worker-days. For 10 workers, days = 90 / 10 = 9 days.' },
+      { id: 'UKS-UG-004', exam: 'COMSATS', subject: 'Analytical Reasoning', topic: 'Logical Deduction', diff: 'Easy', q: 'Complete the number series: 3, 7, 15, 31, 63, ___', options: ['95', '125', '127', '129'], ans: 2, exp: 'Each term follows the pattern (2n + 1): 63 × 2 + 1 = 127.' },
+      { id: 'UKS-UG-005', exam: 'UGAT', subject: 'English', topic: 'Prepositions', diff: 'Easy', q: 'She is proficient ___ both Urdu and English literature.', options: ['at', 'in', 'with', 'on'], ans: 1, exp: 'The standard idiomatic preposition paired with "proficient" is "in".' },
+      { id: 'UKS-LAT-001', exam: 'LAT', subject: 'English', topic: 'Vocabulary - Synonyms', diff: 'Easy', q: 'Choose the synonym of "PRUDENT":', options: ['Reckless', 'Wise and cautious', 'Arrogant', 'Hasty'], ans: 1, exp: 'Prudent means acting with or showing care and thought for the future.' },
+      { id: 'UKS-LAT-002', exam: 'LAT', subject: 'General Knowledge', topic: 'International Organizations', diff: 'Easy', q: 'Where is the headquarters of the International Court of Justice (ICJ) located?', options: ['Geneva, Switzerland', 'New York, USA', 'The Hague, Netherlands', 'Vienna, Austria'], ans: 2, exp: 'The International Court of Justice (ICJ) is seated at the Peace Palace in The Hague, Netherlands.' },
+      { id: 'UKS-LAT-003', exam: 'LAT', subject: 'Pakistan Studies', topic: 'Constitutional History', diff: 'Medium', q: 'On which date was the 1973 Constitution of the Islamic Republic of Pakistan enforced?', options: ['23 March 1973', '14 August 1973', '12 April 1973', '6 September 1973'], ans: 1, exp: 'The 1973 Constitution was authenticated in April 1973 and enforced on 14 August 1973.' },
+      { id: 'UKS-LAT-004', exam: 'LAT', subject: 'Islamic Studies', topic: 'Seerah & Islamic History', diff: 'Easy', q: 'In which Hijri year did the Treaty of Hudaybiyyah take place?', options: ['4 AH', '5 AH', '6 AH', '8 AH'], ans: 2, exp: 'The Treaty of Hudaybiyyah was signed in Zul-Qadah, 6 AH.' },
+      { id: 'UKS-LAT-005', exam: 'LAT', subject: 'Urdu', topic: 'قواعد و محاورات', diff: 'Easy', q: 'لفظ "خورشید" کا درست مترادف کیا ہے؟', options: ['چاند', 'سورج', 'ستارہ', 'آسمان'], ans: 1, exp: 'خورشید فارسی الاصل لفظ ہے جس کے معنی سورج (آفتاب) کے ہیں۔' },
+      { id: 'UKS-LAT-006', exam: 'LAT', subject: 'Basic Mathematics', topic: 'Arithmetic', diff: 'Easy', q: 'What is 15% of 400?', options: ['45', '50', '60', '75'], ans: 2, exp: '(15 / 100) × 400 = 60.' },
+      { id: 'UKS-LGAT-001', exam: 'LAW-GAT', subject: 'Jurisprudence & Constitution', topic: 'Fundamental Rights', diff: 'Medium', q: 'Under the Constitution of Pakistan 1973, Article 10-A guarantees:', options: ['Freedom of Speech', 'Right to Fair Trial and Due Process', 'Freedom of Association', 'Right to Property'], ans: 1, exp: 'Article 10-A (inserted via the 18th Amendment) guarantees the right to a fair trial and due process.' },
+      { id: 'UKS-PG-001', exam: 'HAT', subject: 'Analytical Reasoning', topic: 'Syllogisms', diff: 'Medium', q: 'All researchers are critical thinkers. Some critical thinkers are authors. Which conclusion is definitely valid?', options: ['All researchers are authors.', 'Some authors are critical thinkers.', 'No researcher is an author.', 'All authors are researchers.'], ans: 1, exp: 'Since "Some critical thinkers are authors" is given, its converse "Some authors are critical thinkers" is logically valid.' },
+      { id: 'UKS-PG-002', exam: 'GAT', subject: 'Quantitative Reasoning', topic: 'Data Sufficiency & Algebra', diff: 'Medium', q: 'If 3x + 5 = 20, what is the value of 6x - 4?', options: ['26', '30', '34', '16'], ans: 0, exp: '3x = 15 → x = 5. Substituting into 6x - 4 gives 6(5) - 4 = 26.' },
+      { id: 'UKS-PG-003', exam: 'GRE', subject: 'Verbal Reasoning', topic: 'Text Completion', diff: 'Hard', q: 'Despite the professor’s _______ tone, his lecture was packed with rigorous empirical evidence that captivated the scholars.', options: ['erudite', 'laconic', 'didactic', 'esoteric'], ans: 1, exp: '"Despite" indicates contrast; "laconic" (using very few words/concise) contrasts with a lecture packed with extensive evidence.' },
+      { id: 'UKS-PG-004', exam: 'MPHIL-PHD', subject: 'Research Methodology', topic: 'Sampling & Validity', diff: 'Medium', q: 'Which sampling technique divides a heterogeneous population into homogeneous subgroups before random selection?', options: ['Convenience sampling', 'Snowball sampling', 'Stratified random sampling', 'Purposive sampling'], ans: 2, exp: 'Stratified random sampling partitions the population into distinct strata (subgroups) and samples proportionally from each.' }
+    ];
+
+    let questionBank = JSON.parse(localStorage.getItem('uks_question_bank')) || SEED_MCQS;
+    let studentProfile = JSON.parse(localStorage.getItem('uks_student_profile')) || { name: 'Guest Student', targetExam: 'MDCAT' };
+    let testHistory = JSON.parse(localStorage.getItem('uks_test_history')) || [];
+    let wrongNotebook = JSON.parse(localStorage.getItem('uks_wrong_notebook')) || [];
+
+    let activeTest = {
+      examId: '',
+      mode: '',
+      questions: [],
+      userAnswers: [],
+      marked: [],
+      currentIndex: 0,
+      negMarking: 0,
+      secondsLeft: 0,
+      timerInterval: null
+    };
+
+    function persistAll() {
+      localStorage.setItem('uks_question_bank', JSON.stringify(questionBank));
+      localStorage.setItem('uks_student_profile', JSON.stringify(studentProfile));
+      localStorage.setItem('uks_test_history', JSON.stringify(testHistory));
+      localStorage.setItem('uks_wrong_notebook', JSON.stringify(wrongNotebook));
+    }
+
+    function navigateTo(viewId) {
+      if (activeTest.timerInterval && viewId !== 'test-engine') {
+        clearInterval(activeTest.timerInterval);
+        activeTest.timerInterval = null;
+      }
+      document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById('view-' + viewId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nav === viewId);
+      });
+
+      if (viewId === 'categories') renderCategories();
+      if (viewId === 'dashboard') renderDashboard();
+      if (viewId === 'admin') updateAdminStats();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderHomePopular() {
+      const popularIds = ['MDCAT', 'NUST NET', 'ECAT', 'USAT', 'LAT', 'FAST', 'HAT', 'GAT'];
+      const container = document.getElementById('popularExamsGrid');
+      container.innerHTML = popularIds.map(id => {
+        const ex = EXAMS_METADATA.find(e => e.id === id);
+        return createExamCardHtml(ex);
+      }).join('');
+    }
+
+    function filterExamsHome() {
+      const q = document.getElementById('examSearchInput').value.toLowerCase().trim();
+      const container = document.getElementById('popularExamsGrid');
+      if (!q) { renderHomePopular(); return; }
+      const matches = EXAMS_METADATA.filter(e =>
+        e.name.toLowerCase().includes(q) ||
+        e.id.toLowerCase().includes(q) ||
+        e.level.toLowerCase().includes(q)
+      );
+      container.innerHTML = matches.length
+        ? matches.map(createExamCardHtml).join('')
+        : '<p>No matching exams found. Try searching MDCAT, ECAT, LAT, USAT, or GAT.</p>';
+    }
+
+    function createExamCardHtml(ex) {
+      const countInDb = questionBank.filter(m => m.exam === ex.id).length;
+      return `
+        <div class="card">
+          <div>
+            <span class="card-tag">${ex.level.replace(' Admission Tests', '')}</span>
+            <h4>${ex.name}</h4>
+            <p>${ex.desc}</p>
+            <div class="card-meta">
+              <strong>Authority:</strong> ${ex.authority}<br>
+              <strong>Marking:</strong> ${ex.negLabel}<br>
+              <strong>Bank Target:</strong> ${ex.targetBank} (Active Sample: ${countInDb})
+            </div>
+          </div>
+          <div style="display:flex; gap:0.5rem;">
+            <button class="btn btn-primary" style="flex:1;" onclick="openTestSetup('${ex.id}')">Start Practice / Mock</button>
+            ${ex.id === 'LAT' ? `<button class="btn btn-outline btn-sm" onclick="navigateTo('lat-module')">LAT Studio</button>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCategories() {
+      const q = (document.getElementById('catSearchInput')?.value || '').toLowerCase().trim();
+      const levels = [
+        'Undergraduate Admission Tests',
+        'Medical Admission Tests',
+        'Law Admission Tests',
+        'Postgraduate Admission Tests'
+      ];
+      const container = document.getElementById('categoriesContainer');
+      container.innerHTML = levels.map(level => {
+        const exams = EXAMS_METADATA.filter(e => e.level === level && (
+          !q || e.name.toLowerCase().includes(q) || e.id.toLowerCase().includes(q) || e.desc.toLowerCase().includes(q)
+        ));
+        if (!exams.length) return '';
+        return `
+          <div class="section-header">
+            <h3>${level}</h3>
+            <span>Verified Pattern: Nov 2026</span>
+          </div>
+          <div class="grid-cards">
+            ${exams.map(createExamCardHtml).join('')}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openTestSetup(examId, preselectSubject = 'ALL') {
+      const ex = EXAMS_METADATA.find(e => e.id === examId) || EXAMS_METADATA[0];
+      activeTest.examId = ex.id;
+      activeTest.negMarking = ex.negMarking;
+
+      document.getElementById('setupBadge').textContent = ex.level.toUpperCase();
+      document.getElementById('setupExamTitle').textContent = ex.name;
+      document.getElementById('setupExamDesc').textContent = ex.desc;
+      document.getElementById('setupNegInfo').value = ex.negLabel;
+
+      const subjects = [...new Set(questionBank.filter(m => m.exam === ex.id).map(m => m.subject))];
+      const subSelect = document.getElementById('setupSubject');
+      subSelect.innerHTML = `<option value="ALL">All Subjects (Mixed Syllabus)</option>` +
+        subjects.map(s => `<option value="${s}" ${s === preselectSubject ? 'selected' : ''}>${s}</option>`).join('');
+
+      navigateTo('setup');
+    }
+
+    function startDailyChallenge() {
+      const shuffled = [...questionBank].sort(() => Math.random() - 0.5).slice(0, 10);
+      beginExamSession('DAILY CHALLENGE', 'Daily Challenge', shuffled, 0);
+    }
+
+    function launchTestEngine() {
+      const mode = document.getElementById('setupMode').value;
+      const subject = document.getElementById('setupSubject').value;
+      const requestedCount = parseInt(document.getElementById('setupCount').value, 10);
+
+      let pool = questionBank.filter(m => m.exam === activeTest.examId);
+      if (subject !== 'ALL') {
+        pool = pool.filter(m => m.subject.toLowerCase().includes(subject.toLowerCase()));
+      }
+      if (!pool.length) {
+        pool = [...questionBank];
+      }
+
+      let selected = [...pool].sort(() => Math.random() - 0.5);
+      while (selected.length < requestedCount && selected.length < 50) {
+        selected = selected.concat([...pool].sort(() => Math.random() - 0.5));
+      }
+      selected = selected.slice(0, Math.min(requestedCount, selected.length));
+
+      beginExamSession(activeTest.examId, mode, selected, activeTest.negMarking);
+    }
+
+    function beginExamSession(examId, mode, rawQuestions, negMarking) {
+      const prepared = rawQuestions.map(q => {
+        const indexedOpts = q.options.map((text, idx) => ({ text, isCorrect: idx === q.ans }));
+        const shuffledOpts = indexedOpts.sort(() => Math.random() - 0.5);
+        return {
+          ...q,
+          shuffledOptions: shuffledOpts.map(o => o.text),
+          shuffledAns: shuffledOpts.findIndex(o => o.isCorrect)
+        };
+      });
+
+      activeTest = {
+        examId,
+        mode,
+        questions: prepared,
+        userAnswers: new Array(prepared.length).fill(null),
+        marked: new Array(prepared.length).fill(false),
+        currentIndex: 0,
+        negMarking,
+        secondsLeft: prepared.length * 60,
+        timerInterval: null
+      };
+
+      document.getElementById('engineExamTitle').textContent = `UKS ACADEMY – ${examId}`;
+      document.getElementById('engineSubMeta').textContent = `Mode: ${mode} | Questions: ${prepared.length} | Negative Marking: ${negMarking ? '-' + negMarking : 'None'}`;
+
+      navigateTo('test-engine');
+      renderCurrentQuestion();
+      renderPalette();
+      startTimer();
+    }
+
+    function startTimer() {
+      if (activeTest.timerInterval) clearInterval(activeTest.timerInterval);
+      updateTimerDisplay();
+      activeTest.timerInterval = setInterval(() => {
+        activeTest.secondsLeft--;
+        updateTimerDisplay();
+        if (activeTest.secondsLeft <= 0) {
+          clearInterval(activeTest.timerInterval);
+          submitTest(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(activeTest.secondsLeft / 60).toString().padStart(2, '0');
+      const s = (activeTest.secondsLeft % 60).toString().padStart(2, '0');
+      document.getElementById('engineTimer').textContent = `⏱ ${m}:${s}`;
+    }
+
+    function renderCurrentQuestion() {
+      const idx = activeTest.currentIndex;
+      const q = activeTest.questions[idx];
+      document.getElementById('qCounterText').textContent = `Question ${idx + 1} of ${activeTest.questions.length}`;
+      document.getElementById('qTopicTag').textContent = `${q.subject} • ${q.topic} • ${q.diff}`;
+      document.getElementById('qIdTag').textContent = `ID: ${q.id}`;
+      document.getElementById('qStatementText').textContent = q.q;
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const optContainer = document.getElementById('qOptionsList');
+      optContainer.innerHTML = q.shuffledOptions.map((optText, oIdx) => {
+        const isSel = activeTest.userAnswers[idx] === oIdx;
+        return `
+          <div class="option-item ${isSel ? 'selected' : ''}" onclick="selectOption(${oIdx})">
+            <span class="opt-letter">${letters[oIdx]}</span>
+            <span>${optText}</span>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('markReviewBtn').textContent = activeTest.marked[idx] ? '★ Marked (Unmark)' : '★ Mark for Review';
+      renderPalette();
+    }
+
+    function selectOption(optIdx) {
+      activeTest.userAnswers[activeTest.currentIndex] = optIdx;
+      renderCurrentQuestion();
+    }
+
+    function toggleMarkReview() {
+      const idx = activeTest.currentIndex;
+      activeTest.marked[idx] = !activeTest.marked[idx];
+      renderCurrentQuestion();
+    }
+
+    function prevQuestion() {
+      if (activeTest.currentIndex > 0) {
+        activeTest.currentIndex--;
+        renderCurrentQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (activeTest.currentIndex < activeTest.questions.length - 1) {
+        activeTest.currentIndex++;
+        renderCurrentQuestion();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      activeTest.currentIndex = idx;
+      renderCurrentQuestion();
+    }
+
+    function renderPalette() {
+      const unanswered = activeTest.userAnswers.filter(a => a === null).length;
+      document.getElementById('unansweredCounter').textContent = `Unanswered: ${unanswered} / ${activeTest.questions.length}`;
+
+      const grid = document.getElementById('questionPalette');
+      grid.innerHTML = activeTest.questions.map((_, idx) => {
+        let cls = 'pal-btn';
+        if (idx === activeTest.currentIndex) cls += ' current';
+        if (activeTest.marked[idx]) cls += ' marked';
+        else if (activeTest.userAnswers[idx] !== null) cls += ' answered';
+        return `<button class="${cls}" onclick="jumpToQuestion(${idx})">${idx + 1}</button>`;
+      }).join('');
+    }
+
+    function submitTest(isAuto) {
+      if (!isAuto && !confirm('Are you sure you want to submit your examination?')) return;
+      if (activeTest.timerInterval) {
+        clearInterval(activeTest.timerInterval);
+        activeTest.timerInterval = null;
+      }
+
+      let correct = 0, incorrect = 0, unanswered = 0;
+      activeTest.questions.forEach((q, idx) => {
+        const userAns = activeTest.userAnswers[idx];
+        if (userAns === null) {
+          unanswered++;
+        } else if (userAns === q.shuffledAns) {
+          correct++;
+          wrongNotebook = wrongNotebook.filter(w => w.id !== q.id);
+        } else {
+          incorrect++;
+          if (!wrongNotebook.some(w => w.id === q.id)) {
+            wrongNotebook.push({
+              id: q.id,
+              exam: q.exam,
+              subject: q.subject,
+              topic: q.topic,
+              diff: q.diff,
+              q: q.q,
+              options: q.options,
+              ans: q.ans,
+              exp: q.exp
+            });
+          }
+        }
+      });
+
+      const rawScore = Math.max(0, correct - (incorrect * activeTest.negMarking));
+      const total = activeTest.questions.length;
+      const accuracy = total ? Math.round((correct / total) * 100) : 0;
+
+      testHistory.unshift({
+        date: new Date().toLocaleDateString('en-PK'),
+        exam: activeTest.examId,
+        mode: activeTest.mode,
+        score: `${rawScore.toFixed(2)} / ${total}`,
+        numericPct: accuracy,
+        correct,
+        incorrect
+      });
+      persistAll();
+
+      document.getElementById('resultExamName').textContent = `${activeTest.examId} (${activeTest.mode})`;
+      document.getElementById('resultSummaryStats').innerHTML = `
+        <div class="stat-card"><span>Net Score</span><h3>${rawScore.toFixed(2)} / ${total}</h3></div>
+        <div class="stat-card"><span>Accuracy</span><h3>${accuracy}%</h3></div>
+        <div class="stat-card"><span>Correct</span><h3 style="color:var(--success);">${correct}</h3></div>
+        <div class="stat-card"><span>Incorrect</span><h3 style="color:var(--danger);">${incorrect}</h3></div>
+        <div class="stat-card"><span>Unanswered</span><h3>${unanswered}</h3></div>
+      `;
+
+      const letters = ['A', 'B', 'C', 'D'];
+      document.getElementById('resultReviewList').innerHTML = activeTest.questions.map((q, idx) => {
+        const uAns = activeTest.userAnswers[idx];
+        const isRight = uAns === q.shuffledAns;
+        return `
+          <div class="review-card ${isRight ? 'correct' : 'incorrect'}">
+            <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.3rem;">
+              Q${idx + 1} • ${q.subject} (${q.topic}) • ${isRight ? '✅ Correct' : (uAns === null ? '⚪ Unanswered' : '❌ Incorrect')}
+            </div>
+            <strong>${q.q}</strong>
+            <div style="margin-top:0.5rem; font-size:0.9rem;">
+              Your Answer: <strong>${uAns !== null ? letters[uAns] + ') ' + q.shuffledOptions[uAns] : 'Not Attempted'}</strong><br>
+              Correct Answer: <strong style="color:var(--success);">${letters[q.shuffledAns]}) ${q.shuffledOptions[q.shuffledAns]}</strong>
+            </div>
+            <div class="explanation-box"><strong>Explanation:</strong> ${q.exp}</div>
+          </div>
+        `;
+      }).join('');
+
+      navigateTo('results');
+    }
+
+    function retakeLastTest() {
+      const cleanQuestions = activeTest.questions.map(q => ({
+        id: q.id, exam: q.exam, subject: q.subject, topic: q.topic, diff: q.diff, q: q.q, options: q.options, ans: q.ans, exp: q.exp
+      }));
+      beginExamSession(activeTest.examId, activeTest.mode, cleanQuestions, activeTest.negMarking);
+    }
+
+    document.getElementById('latWritingInput')?.addEventListener('input', function() {
+      const words = this.value.trim().split(/\s+/).filter(Boolean).length;
+      document.getElementById('latWordCount').textContent = `Word Count: ${words} words`;
+    });
+
+    function evaluateLatWriting() {
+      const type = document.getElementById('latTaskType').value;
+      const text = document.getElementById('latWritingInput').value.trim();
+      const words = text.split(/\s+/).filter(Boolean).length;
+      const maxMarks = type === 'essay' ? 15 : 10;
+
+      if (words < 20) {
+        document.getElementById('latFeedbackOutput').innerHTML = `<div class="notice-box">Please write at least 20 words to receive rubric-based practice feedback.</div>`;
+        return;
+      }
+
+      const paragraphs = text.split(/\n+/).filter(p => p.trim().length > 0).length;
+      let lengthScore = (words >= 150 && words <= 240) ? 0.45 : (words >= 80 ? 0.3 : 0.15);
+      let structureScore = paragraphs >= 3 ? 0.35 : (paragraphs === 2 ? 0.25 : 0.15);
+      let clarityScore = text.includes('.') || text.includes('۔') ? 0.2 : 0.1;
+      const estimatedPracticeScore = Math.round((lengthScore + structureScore + clarityScore) * maxMarks * 10) / 10;
+
+      document.getElementById('latFeedbackOutput').innerHTML = `
+        <div class="review-card correct">
+          <strong>Practice Rubric Evaluation (Not an Official HEC Score):</strong><br>
+          • <strong>Estimated Practice Score:</strong> ${estimatedPracticeScore} / ${maxMarks}<br>
+          • <strong>Word Count Check:</strong> ${words} words (${words >= 150 && words <= 230 ? 'Ideal HEC LAT length (~200 words)' : 'Aim for 180–210 words'})<br>
+          • <strong>Paragraph Structure:</strong> ${paragraphs} paragraph(s) detected (${paragraphs >= 3 ? 'Good Intro–Body–Conclusion flow' : 'Divide into Introduction, Body, and Conclusion'})<br>
+          • <strong>Tip:</strong> Ensure clear thesis alignment, formal vocabulary, and direct relevance to the prompt.
+        </div>
+      `;
+    }
+
+    function saveStudentProfile() {
+      const name = document.getElementById('studentNameInput').value.trim();
+      const targetExam = document.getElementById('studentTargetSelect').value;
+      if (name) studentProfile.name = name;
+      studentProfile.targetExam = targetExam;
+      persistAll();
+      renderDashboard();
+    }
+
+    function renderDashboard() {
+      document.getElementById('studentProfileHeader').textContent = `Student: ${studentProfile.name}`;
+      document.getElementById('dashStudentName').textContent = studentProfile.name;
+      document.getElementById('dashTargetExam').textContent = studentProfile.targetExam;
+      document.getElementById('studentNameInput').value = studentProfile.name;
+      document.getElementById('studentTargetSelect').value = studentProfile.targetExam;
+
+      const totalTests = testHistory.length;
+      const avgAcc = totalTests ? Math.round(testHistory.reduce((s, t) => s + t.numericPct, 0) / totalTests) : 0;
+      const highestAcc = totalTests ? Math.max(...testHistory.map(t => t.numericPct)) : 0;
+      const totalCorrect = testHistory.reduce((s, t) => s + (t.correct || 0), 0);
+      const totalIncorrect = testHistory.reduce((s, t) => s + (t.incorrect || 0), 0);
+
+      document.getElementById('dashboardStatsGrid').innerHTML = `
+        <div class="stat-card"><span>Tests Attempted</span><h3>${totalTests}</h3></div>
+        <div class="stat-card"><span>Average Accuracy</span><h3>${avgAcc}%</h3></div>
+        <div class="stat-card"><span>Highest Score %</span><h3>${highestAcc}%</h3></div>
+        <div class="stat-card"><span>Total Correct</span><h3 style="color:var(--success);">${totalCorrect}</h3></div>
+        <div class="stat-card"><span>Total Incorrect</span><h3 style="color:var(--danger);">${totalIncorrect}</h3></div>
+      `;
+
+      const weakSubjects = [...new Set(wrongNotebook.map(w => `${w.exam}: ${w.subject}`))];
+      document.getElementById('weakSubjectsText').innerHTML = weakSubjects.length
+        ? `<strong>Identified Weak Areas:</strong> ${weakSubjects.join(' | ')} — Recommended Action: Re-attempt your Wrong Answers Notebook below.`
+        : `No weak areas flagged yet. Keep practicing full-length and subject-wise mock tests!`;
+
+      document.getElementById('wrongCountBadge').textContent = wrongNotebook.length;
+
+      const nbContainer = document.getElementById('wrongNotebookContainer');
+      const letters = ['A', 'B', 'C', 'D'];
+      nbContainer.innerHTML = wrongNotebook.length
+        ? wrongNotebook.map(w => `
+            <div class="review-card incorrect">
+              <div style="font-size:0.78rem; color:var(--text-muted);">${w.exam} • ${w.subject} (${w.topic}) • ID: ${w.id}</div>
+              <strong>${w.q}</strong>
+              <div style="margin-top:0.4rem; font-size:0.88rem; color:var(--success);">
+                Correct Answer: <strong>${letters[w.ans]}) ${w.options[w.ans]}</strong>
+              </div>
+              <div class="explanation-box">${w.exp}</div>
+            </div>
+          `).join('')
+        : '<p style="color:var(--text-muted); font-size:0.9rem;">Your Wrong Answers Notebook is currently empty. Any question missed during a test will appear here automatically.</p>';
+
+      const histBody = document.getElementById('testHistoryBody');
+      histBody.innerHTML = testHistory.length
+        ? testHistory.map(h => `
+            <tr>
+              <td>${h.date}</td>
+              <td><strong>${h.exam}</strong></td>
+              <td>${h.mode}</td>
+              <td>${h.score}</td>
+              <td>${h.numericPct}%</td>
+            </tr>
+          `).join('')
+        : '<tr><td colspan="5">No tests completed yet. Start a test from the Home or All Exams page!</td></tr>';
+    }
+
+    function practiceWrongNotebook() {
+      if (!wrongNotebook.length) {
+        alert('Your Wrong Answers Notebook is empty!');
+        return;
+      }
+      beginExamSession('WRONG ANSWERS REVISION', 'Adaptive Weak-Topic Drill', wrongNotebook, 0);
+    }
+
+    function clearWrongNotebook() {
+      if (confirm('Clear all saved questions from your Wrong Answers Notebook?')) {
+        wrongNotebook = [];
+        persistAll();
+        renderDashboard();
+      }
+    }
+
+    function verifyAdmin() {
+      const pass = document.getElementById('adminPassInput').value;
+      if (pass === 'admin123') {
+        document.getElementById('adminLoginBox').style.display = 'none';
+        document.getElementById('adminDashboardContent').style.display = 'block';
+        updateAdminStats();
+      } else {
+        alert('Invalid administrator passcode.');
+      }
+    }
+
+    function logoutAdmin() {
+      document.getElementById('adminPassInput').value = '';
+      document.getElementById('adminLoginBox').style.display = 'block';
+      document.getElementById('adminDashboardContent').style.display = 'none';
+    }
+
+    function updateAdminStats() {
+      document.getElementById('adminTotalMcqs').textContent = questionBank.length;
+      document.getElementById('adminTotalAttempts').textContent = testHistory.length;
+    }
+
+    function adminAddMcq() {
+      const exam = document.getElementById('admExam').value;
+      const subjectRaw = document.getElementById('admSubject').value.trim() || 'General';
+      const [subject, topic = 'Core Syllabus'] = subjectRaw.split('-').map(s => s.trim());
+      const q = document.getElementById('admQuestion').value.trim();
+      const options = [
+        document.getElementById('admOptA').value.trim(),
+        document.getElementById('admOptB').value.trim(),
+        document.getElementById('admOptC').value.trim(),
+        document.getElementById('admOptD').value.trim()
+      ];
+      const ans = parseInt(document.getElementById('admCorrect').value, 10);
+      const diff = document.getElementById('admDiff').value;
+      const exp = document.getElementById('admExp').value.trim() || 'Verified per official syllabus.';
+
+      if (!q || options.some(o => !o)) {
+        alert('Please fill in the question statement and all four options (A, B, C, D).');
+        return;
+      }
+
+      const newMcq = {
+        id: `UKS-${exam.replace(/\s+/g, '')}-${Date.now().toString().slice(-4)}`,
+        exam, subject, topic, diff, q, options, ans, exp
+      };
+      questionBank.unshift(newMcq);
+      persistAll();
+      updateAdminStats();
+      alert('MCQ added successfully to UKS Academy Question Bank!');
+      document.getElementById('admQuestion').value = '';
+      document.getElementById('admOptA').value = '';
+      document.getElementById('admOptB').value = '';
+      document.getElementById('admOptC').value = '';
+      document.getElementById('admOptD').value = '';
+      document.getElementById('admExp').value = '';
+    }
+
+    function adminBulkImport() {
+      try {
+        const parsed = JSON.parse(document.getElementById('admJsonInput').value);
+        if (!Array.isArray(parsed)) throw new Error('JSON must be an array of MCQ objects.');
+        let added = 0;
+        parsed.forEach((item, idx) => {
+          if (item.exam && item.q && Array.isArray(item.options) && item.options.length === 4) {
+            questionBank.unshift({
+              id: item.id || `UKS-BULK-${Date.now().toString().slice(-3)}-${idx}`,
+              exam: item.exam,
+              subject: item.subject || 'General',
+              topic: item.topic || 'Syllabus',
+              diff: item.diff || 'Medium',
+              q: item.q,
+              options: item.options,
+              ans: typeof item.ans === 'number' ? item.ans : 0,
+              exp: item.exp || 'Syllabus-aligned explanation.'
+            });
+            added++;
+          }
+        });
+        persistAll();
+        updateAdminStats();
+        alert(`Successfully imported ${added} MCQs!`);
+      } catch (err) {
+        alert('Invalid JSON format: ' + err.message);
+      }
+    }
+
+    function adminUpdateAnnouncement() {
+      const msg = document.getElementById('admAnnouncementInput').value.trim();
+      if (msg) {
+        document.getElementById('announcementBar').textContent = '📢 ' + msg;
+        alert('Announcement banner updated!');
+      }
+    }
+
+    renderHomePopular();
+  </script>
+</body>
+</html>
